@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction Result - StudyBreak AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="navbar-brand">StudyBreak <span>AI</span></a>
+    <div class="navbar-links">
+      <a href="/" class="navbar-link">Home</a>
+      <a href="/about" class="navbar-link">About</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="card result-card">
+      <h2 class="card-title">AI Recommendation</h2>
+      
+      {% if recommend_break %}
+        <div class="result-icon break">☕</div>
+        <div class="result-status break">{{ result }}</div>
+      {% else %}
+        <div class="result-icon continue">✍️</div>
+        <div class="result-status continue">{{ result }}</div>
+      {% endif %}
+      
+      <p class="result-advice">{{ advice }}</p>
+
+      <h3 style="margin-bottom: 1rem; color: var(--text-espresso);">Submitted Data:</h3>
+      <ul class="details-list">
+        <li class="details-item">
+          <strong>Study Hours:</strong>
+          <span>{{ study_hours }} hours</span>
+        </li>
+        <li class="details-item">
+          <strong>Concentration Level:</strong>
+          <span>{{ concentration }} / 10</span>
+        </li>
+        <li class="details-item">
+          <strong>Fatigue Level:</strong>
+          <span>{{ fatigue }} / 10</span>
+        </li>
+      </ul>
+
+      <a href="/" class="btn">Check Another Session</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 StudyBreak AI. Focused on your mental well-being.</p>
+  </footer>
+</body>
+</html>

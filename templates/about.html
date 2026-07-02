@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - StudyBreak AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="navbar-brand">StudyBreak <span>AI</span></a>
+    <div class="navbar-links">
+      <a href="/" class="navbar-link">Home</a>
+      <a href="/about" class="navbar-link active">About</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h2 class="card-title">About StudyBreak AI</h2>
+      <p style="margin-bottom: 1rem; font-family: 'Inter', sans-serif;">StudyBreak AI is a machine learning-powered web application designed to help students optimize their productivity and prevent burnout. By modeling study patterns, concentration drop-offs, and fatigue thresholds, the app helps you identify the perfect time to rest.</p>
+      
+      <h3 style="margin: 1.5rem 0 0.5rem 0; color: var(--text-espresso);">How It Works</h3>
+      <p style="margin-bottom: 1rem; font-family: 'Inter', sans-serif;">The AI backend uses a <strong>Decision Tree Classifier</strong> trained on historical study session data. It evaluates three key signals:</p>
+      
+      <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; font-family: 'Inter', sans-serif;">
+        <li><strong>Study Session Duration:</strong> The total consecutive hours spent working.</li>
+        <li><strong>Concentration Level:</strong> A subjective scale of how focused you feel.</li>
+        <li><strong>Fatigue Level:</strong> A scale representing physical and mental tiredness.</li>
+      </ul>
+
+      <h3 style="margin: 1.5rem 0 0.5rem 0; color: var(--text-espresso);">Design Details</h3>
+      <p style="font-family: 'Inter', sans-serif;">This interface features a warm and focused design aesthetic tailored to support study sessions without harsh blue light screens.</p>
+      
+      <a href="/" class="btn" style="margin-top: 2rem;">Back to Home</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 StudyBreak AI. Focused on your mental well-being.</p>
+  </footer>
+</body>
+</html>

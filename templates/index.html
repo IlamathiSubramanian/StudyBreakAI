@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyBreak AI - Predict When to Take a Break</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="navbar-brand">StudyBreak <span>AI</span></a>
+    <div class="navbar-links">
+      <a href="/" class="navbar-link active">Home</a>
+      <a href="/about" class="navbar-link">About</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h1 class="hero-title">Study Smarter, Not Harder</h1>
+      <p class="hero-subtitle">Enter your current study metrics and let our Decision Tree AI model predict if it is time to take a break or continue studying.</p>
+    </section>
+
+    <div class="card">
+      <h2 class="card-title">Check Your Flow State</h2>
+      <form action="/predict" method="POST">
+        
+        <div class="form-group">
+          <label class="form-label" for="study_hours">Study Session Duration (Hours)</label>
+          <input class="form-input-number" type="number" step="0.1" min="0.1" max="12.0" id="study_hours" name="study_hours" value="2.0" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="concentration">Concentration Level (1 - 10)</label>
+          <div class="slider-container">
+            <input class="form-range" type="range" min="1" max="10" id="concentration" name="concentration" value="7" oninput="this.nextElementSibling.innerText = this.value">
+            <span class="slider-value">7</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fatigue">Fatigue Level (1 - 10)</label>
+          <div class="slider-container">
+            <input class="form-range" type="range" min="1" max="10" id="fatigue" name="fatigue" value="3" oninput="this.nextElementSibling.innerText = this.value">
+            <span class="slider-value">3</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn">Predict Now</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 StudyBreak AI. Focused on your mental well-being.</p>
+  </footer>
+</body>
+</html>
