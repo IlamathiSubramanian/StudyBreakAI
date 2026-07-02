@@ -3,7 +3,6 @@ import pickle
 
 app = Flask(__name__)
 
-
 try:
     with open("model.pkl", "rb") as f:
         model = pickle.load(f)
@@ -24,14 +23,11 @@ def predict():
         return "Model file (model.pkl) not found. Please run train_model.py first.", 500
         
     try:
-        
         study_hours = float(request.form["study_hours"])
         concentration = int(request.form["concentration"])
         fatigue = int(request.form["fatigue"])
         
-        
         prediction = model.predict([[study_hours, concentration, fatigue]])[0]
-        
         
         if prediction == 1:
             result_text = "Take a Break"
